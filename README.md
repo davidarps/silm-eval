@@ -1,2 +1,3 @@
 # silm-eval
-Evaluations for models trained in davidarps/silm
+Evaluations for models trained in [davidarps/silm](https://github.com/davidarps/silm).
+
