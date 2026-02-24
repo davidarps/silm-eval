@@ -3,3 +3,6 @@ silm/gpst/build/
 *cppbackend*
 *pycache*
 models
+data
+results/
+.vscode
