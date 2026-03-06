@@ -194,9 +194,10 @@ def evaluate_trees(gold_trees, pred_trees, include_sentencewise_scores=False):
         "recall_mean": np.array(scores["recall"]).mean(),
         "fscore_mean": np.array(scores["fscore"]).mean(),
     }
+    print("First 10 F: ", scores["fscore"][:10])
     if include_sentencewise_scores:
-        result_dict["sentencelevel_precision"]: scores["precision"]
-        result_dict["sentencelevel_recall"]: scores["recall"]
-        result_dict["sentencelevel_fscore"]: scores["fscore"]
+        result_dict["sentencelevel_precision"] = scores["precision"]
+        result_dict["sentencelevel_recall"] = scores["recall"]
+        result_dict["sentencelevel_fscore"] = scores["fscore"]
     
     return result_dict
