@@ -71,7 +71,7 @@ if __name__=="__main__":
     dl_inputs = tokenizer(gold_text, padding="max_length", truncation=True, max_length=ctx_size-3)
     from datasets import Dataset
     ds = Dataset.from_dict(dl_inputs)
-    dl = DataLoader(ds, collate_fn=data_collator, batch_size=64)
+    dl = DataLoader(ds, collate_fn=data_collator, batch_size=128)
 
     print("Process data")
     splitpoint_trees = []
