@@ -42,7 +42,7 @@ if __name__=="__main__":
     parser.add_argument("--tokenizer", type=str)
     parser.add_argument("--dataset")
     parser.add_argument("--outfile", type=str)
-    parser.add_argument("--mode", type=str, choices=["gen", "io"])
+    parser.add_argument("--mode", type=str, choices=["gen", "io"], default="io")
     parsedargs = parser.parse_args()
 
     print("Load data")
