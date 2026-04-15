@@ -22,18 +22,18 @@ def get_baseline_targets_from_headslists(all_heads):
     }
 
     for heads in tqdm(all_heads):
-        seq_len = heads.shape[0]
+        seq_len = len(heads)
         seq_lens.append(seq_len)
         ## Different baselines
         # first token is head of everything
-        baselines["first_token_is_head"].append(torch.zeros(seq_len, dtype=int))
+        baselines["first_token_is_head"].append(torch.ones(seq_len, dtype=int))
         # last token is head of everything
-        baselines["last_token_is_head"].append(torch.ones(seq_len, dtype=int)* (seq_len-1))
+        baselines["last_token_is_head"].append(torch.ones(seq_len, dtype=int)* seq_len)
         # each token depends on previous token
-        baselines["previous_is_head"].append(torch.arange(seq_len)-1)
+        baselines["previous_is_head"].append(torch.arange(seq_len))
         # each token depends on next token
-        next_is_head = torch.arange(seq_len)+1
-        next_is_head[-1] = -1
+        next_is_head = torch.arange(seq_len)+2
+        next_is_head[-1] = 0
         baselines["next_is_head"].append(next_is_head)
     return baselines, seq_lens
 
@@ -45,7 +45,7 @@ def get_baseline_scores_for_heads(all_heads, baseline_targets, seq_lens):
     err_ctr = 0
     # go over sentences
     for i, heads in enumerate(all_heads):
-        pred_heads = heads
+        pred_heads = torch.tensor(heads)
         seq_len = seq_lens[i]
 
         # scores per baseline, on sentence level (div. by length)
@@ -84,6 +84,10 @@ if __name__ == "__main__":
     print("Load data")
     # keep same behavior as GPST script re: BOS/EOS tokens for comparability
     gold_text, gold_trees = load_gold_data(parsedargs.dataset, bos_tok="[CLS]", eos_tok="[SEP]")
+
+    #gold_text = gold_text[:1000]
+    #gold_trees = gold_trees[:1000]
+    
 
     print("Load model and tokenizer")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

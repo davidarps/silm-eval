@@ -11,67 +11,7 @@ from transformers import AutoTokenizer
 from silm.gpst.eval_utils import load_gold_data, evaluate_trees
 from silm.structformer_dependency_parsing import *
 from tree_extraction_utils import *
-
-def get_baseline_targets_from_headslists(all_heads):
-    seq_lens = []
-    baselines = {
-        "first_token_is_head": [],
-        "last_token_is_head": [],
-        "previous_is_head": [],
-        "next_is_head": []
-    }
-
-    for heads in tqdm(all_heads):
-        seq_len = heads.shape[0]
-        seq_lens.append(seq_len)
-        ## Different baselines
-        # first token is head of everything
-        baselines["first_token_is_head"].append(torch.zeros(seq_len, dtype=int))
-        # last token is head of everything
-        baselines["last_token_is_head"].append(torch.ones(seq_len, dtype=int)* (seq_len-1))
-        # each token depends on previous token
-        baselines["previous_is_head"].append(torch.arange(seq_len)-1)
-        # each token depends on next token
-        next_is_head = torch.arange(seq_len)+1
-        next_is_head[-1] = -1
-        baselines["next_is_head"].append(next_is_head)
-    return baselines, seq_lens
-
-def get_baseline_scores_for_heads(all_heads, baseline_targets, seq_lens):
-    # build result dict structure
-    sentence_level_results = {}
-    for bl in baseline_targets:
-        sentence_level_results[bl] = []
-    err_ctr = 0
-    # go over sentences
-    for i, heads in enumerate(all_heads):
-        pred_heads = heads
-        seq_len = seq_lens[i]
-
-        # scores per baseline, on sentence level (div. by length)
-        for bl in baseline_targets:
-            bl_tgt = baseline_targets[bl][i]
-            if not bl_tgt.shape == pred_heads.shape:
-                err_ctr += 1
-                sentence_level_results[bl].append(-1)
-            else:
-                sent_score = (bl_tgt==pred_heads).sum().item() / seq_len
-                sentence_level_results[bl].append(sent_score)
-
-    print(f"Got {err_ctr} errors!")
-    # get corpus level results
-    print("Build dataframe")
-    model_res_df = pd.DataFrame(sentence_level_results)
-    targets = list(model_res_df.columns)
-    model_res_df["seq_lens"] = seq_lens
-
-    corpus_level_results = dict()
-    # print("Go over baseline targets", targets)
-    for bl in baseline_targets:
-        corpus_level_results[bl] = (model_res_df[bl] * model_res_df["seq_lens"]).sum() / model_res_df["seq_lens"].sum()
-        #print(f'{bl}\t{corpus_level_results[bl]}')
-
-    return sentence_level_results, corpus_level_results
+from tree_triviality_udgn import get_baseline_scores_for_heads, get_baseline_targets_from_headslists
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -84,7 +24,7 @@ if __name__ == "__main__":
     print("Load data")
     # keep same behavior as GPST script re: BOS/EOS tokens for comparability
     gold_text, gold_trees = load_gold_data(parsedargs.dataset, bos_tok="[CLS]", eos_tok="[SEP]")
-
+  
     print("Load model and tokenizer")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = AutoTokenizer.from_pretrained(parsedargs.tokenizer)
