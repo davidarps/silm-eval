@@ -20,9 +20,9 @@ python extract_dependency_trees.py --model models/zh/sf_3/step_473000/model/ --d
 
 ## Dyck-u
 ### val
-python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_3/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_3/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_3_val.conll
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.test.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_1_gen.conll
 python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.test.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_sf_2_gen.conll
@@ -30,9 +30,9 @@ python extract_dependency_trees.py --model models/dyckkm/sf_u_m7_3/step_160000/m
 
 ## Dyck-1
 ### val
-python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.test.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_sf_1_gen.conll
@@ -42,9 +42,9 @@ python extract_dependency_trees.py --model models/dyckkm/sf_k1_m7_3/step_191000/
 
 ## Dyck-2
 ### val
-python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.test.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_sf_1_gen.conll
@@ -54,9 +54,9 @@ python extract_dependency_trees.py --model models/dyckkm/sf_k2_m7_3/step_191000/
 
 ## Dyck-64
 ### val
-python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/sf_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.test.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_sf_1_gen.conll
@@ -85,9 +85,9 @@ python extract_dependency_trees.py --model models/zh/udgn_3/step_473000/model/ -
 
 ## Dyck-u
 ### val
-python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_3/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.conll --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_3/step_160000/model/ --dataset data/dyckkm/underspec_100000000.dev.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_3_val.conll
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_1/step_160000/model/ --dataset data/dyckkm/underspec_100000000.test.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_1_gen.conll
 python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_2/step_160000/model/ --dataset data/dyckkm/underspec_100000000.test.json --tokenizer tokenizers/dyck_u_berttok/ --outfile results/induced_trees/dyck-u_udgn_2_gen.conll
@@ -95,9 +95,9 @@ python extract_dependency_trees.py --model models/dyckkm/udgn_u_m7_3/step_160000
 
 ## Dyck-1
 ### val
-python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.conll --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.dev.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k1_m7_100000000.test.json --tokenizer tokenizers/dyck_1_berttok/ --outfile results/induced_trees/dyck-k1_udgn_1_gen.conll
@@ -107,9 +107,9 @@ python extract_dependency_trees.py --model models/dyckkm/udgn_k1_m7_3/step_19100
 
 ## Dyck-2
 ### val
-python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.conll --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.dev.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k2_m7_100000000.test.json --tokenizer tokenizers/dyck_2_berttok/ --outfile results/induced_trees/dyck-k2_udgn_1_gen.conll
@@ -119,9 +119,9 @@ python extract_dependency_trees.py --model models/dyckkm/udgn_k2_m7_3/step_19100
 
 ## Dyck-64
 ### val
-python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_1_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_2_val.conll
-python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.conll --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_3_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_1_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_2/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_2_val.conll
+python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_3/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.dev.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_3_val.conll
 
 ### gen
 python extract_dependency_trees.py --model models/dyckkm/udgn_k64_m7_1/step_191000/model/ --dataset data/dyckkm/dyckkm_k64_m7_100000000.test.json --tokenizer tokenizers/dyck_64_berttok/ --outfile results/induced_trees/dyck-k64_udgn_1_gen.conll

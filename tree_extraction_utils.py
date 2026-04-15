@@ -3,7 +3,7 @@ from torch.utils.data import DataLoader
 from silm.gpst.data_collator import *
 from silm.gpst.eval_utils import *
 from tqdm import tqdm
-
+from itertools import chain
 import json
 from nltk import Tree
 from nltk.metrics import precision, recall, f_measure
@@ -15,6 +15,8 @@ from nltk import Tree
 from tree_extraction_utils import *
 from ufal.chu_liu_edmonds import chu_liu_edmonds
 import numpy as np
+from nltk.parse.dependencygraph import DependencyGraph
+
 
 def get_trees_gpstio(model, tokenizer, text):
     """
@@ -92,6 +94,11 @@ def get_head_preds_for_udgn_batch(attention_mask, heads):
         head = heads[i][:seq_len,:seq_len].clone().squeeze(0).detach().cpu().numpy()
         weights = np.log(head + 1e-9).astype(np.float64)
         pred = dms(weights)
+        roots = [i for i,t in enumerate(pred) if i==t]
+        assert len(roots) == 1, f"several roots: {i}, {heads}"
+        root = roots[0]
+        pred = [p+1 for p in pred]
+        pred[root] = 0
         all_preds.append(pred)
     return all_preds
 
@@ -130,10 +137,30 @@ def nested_to_tree(obj):
         [nested_to_tree(c) for c in obj["children"]]
     )
 
-def load_tree_file(path):
+def load_const_tree_file(path):
     with open(path, "r", encoding="utf-8") as f:
         data = json.load(f)
     return [nested_to_tree(obj) for obj in data]
+
+
+
+def load_dep_tree_file(filename):
+    trees = []
+
+    with open(filename, "r", encoding="utf-8") as f:
+        content = f.read().strip()
+
+    # Split sentences (graphs)
+    blocks = content.split("\n\n")
+
+    for block in blocks:
+        if not block.strip():
+            continue
+
+        dg = DependencyGraph(block)
+        trees.append(dg)
+
+    return trees
 
 def load_all_induced_trees(filter=None):
     """
@@ -141,21 +168,38 @@ def load_all_induced_trees(filter=None):
     """
     RESULTS_DIR = Path("results/induced_trees")
 
+    paths = chain(
+        RESULTS_DIR.glob("*.json"),
+        RESULTS_DIR.glob("*.conll"),
+    )
+
     lang2model2trees_val = defaultdict(dict)
     lang2model2trees_gen = defaultdict(dict)
     natlang2model2trees = defaultdict(dict)
 
     from tqdm import tqdm
 
-    for file_path in tqdm(list(RESULTS_DIR.glob("*.json"))):
-        #print("Load ", file_path)
-        filename = file_path.stem  # remove .txt
-        parts = filename.split("_")
-        if filter:
-            if all([fi not in filename for fi in filter]):
-                continue
+    for file_path in tqdm(list(paths)):
 
-        trees = load_tree_file(file_path)
+        filename = file_path.stem
+        parts = filename.split("_")
+
+        if filter:
+            if all(fi not in filename for fi in filter):
+                continue
+        try:
+            if file_path.suffix == ".json":
+                trees = load_const_tree_file(file_path)
+            elif file_path.suffix == ".conll":
+                trees = load_dep_tree_file(file_path)
+                parts[1] = parts[1].replace("sf", "sfdep")
+            else:
+                continue
+        except Exception:
+            print("Error reading ", file_path)
+            print("Skip this file")
+            continue
+
 
         # Case 1: simple language case: de_sf_1.txt
         # format: lang_model_index
@@ -206,7 +250,7 @@ def make_sent_level_contingency_table(span1,span2,span3):
     assert len(span1 | span2 | span3) == sum(contingency_sent_level.values())
     return contingency_sent_level
 
-def stats_for_tree_triplets(trees1, trees2, trees3):
+def stats_for_tree_triplets_const(trees1, trees2, trees3):
     contingencies = []
     metrics = []
     contingencies_by_span_size = []

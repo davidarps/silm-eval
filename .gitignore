@@ -5,4 +5,5 @@ silm/gpst/build/
 models
 data
 results/
+fig/
 .vscode

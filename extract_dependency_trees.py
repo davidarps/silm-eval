@@ -106,7 +106,7 @@ if __name__=="__main__":
     elif "sf" in parsedargs.model:
         print("Load StructFormer model", parsedargs.model)
         model = StructFormerForDependencyParsing.from_pretrained(parsedargs.model).to(device).eval()
-        heads = get_depheads_sf(model, tokenizer, gold_text)
+        heads = get_deptrees_sf(model, tokenizer, gold_text)
         print("Print outputs")
 
         with open(parsedargs.outfile, "w") as f:

@@ -356,7 +356,7 @@ def export_parsed_spans(sent_id, sent, constituents, outfile):
 if __name__=="__main__":
 
     parser = argparse.ArgumentParser()
-    parser.add_argument("--lang", type=str)
+    parser.add_argument("--lang", type=str, default="en")
     parsedargs = parser.parse_args()
 
     print("Load everything")
