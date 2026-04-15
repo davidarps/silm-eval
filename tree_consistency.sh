@@ -183,6 +183,7 @@ python tree_consistency_sf.py --model1 models/dyckkm/sf_k64_m7_1/step_191000/mod
 python tree_consistency_sf.py --model1 models/dyckkm/sf_k64_m7_1/step_191000/model/ --model2 models/dyckkm/sf_k64_m7_3/step_191000/model/ --outfile results/dyck-k64_sf_consistency_gen.json --dataset data/dyckkm/dyckkm_k64_m7_100000000.test.json --tokenizer tokenizers/dyck_64_berttok/
 python tree_consistency_sf.py --model1 models/dyckkm/sf_k64_m7_2/step_191000/model/ --model2 models/dyckkm/sf_k64_m7_3/step_191000/model/ --outfile results/dyck-k64_sf_consistency_gen.json --dataset data/dyckkm/dyckkm_k64_m7_100000000.test.json --tokenizer tokenizers/dyck_64_berttok/
 
+#### English
 python tree_consistency_sfdep.py --model1 models/en/sf_1/step_523000/model/ --model2 models/en/sf_2/step_523000/model/ --outfile results/en_sfdep_consistency.json --dataset data/en/test.txt --tokenizer tokenizers/en_babylm_BPE10K/
 python tree_consistency_sfdep.py --model1 models/en/sf_1/step_523000/model/ --model2 models/en/sf_3/step_523000/model/ --outfile results/en_sfdep_consistency.json --dataset data/en/test.txt --tokenizer tokenizers/en_babylm_BPE10K/
 python tree_consistency_sfdep.py --model1 models/en/sf_2/step_523000/model/ --model2 models/en/sf_3/step_523000/model/ --outfile results/en_sfdep_consistency.json --dataset data/en/test.txt --tokenizer tokenizers/en_babylm_BPE10K/

@@ -20,7 +20,7 @@ class SiLMDependencyParsingOutput(MaskedLTLMOutput):
     """
     dependency_trees: Optional[List[Tree]] = None
 
-class UDGNForConstituencyParsing(UDGN):
+class UDGNForDependencyParsing(UDGN):
 
 
 

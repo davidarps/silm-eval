@@ -149,8 +149,46 @@ def load_gold_data(filename, bos_tok="", eos_tok=""):
             lines = f.read().splitlines()
         return lines, []
 
+def get_dep_spans(dep_graph, remove_one_token_spans=True):
+    spans = set()
+
+    # Build children map: head_id -> list of dependent node_ids
+    children = {}
+    for node_id, node in dep_graph.nodes.items():
+        if node_id == 0:
+            continue  # skip artificial root
+        head = node["head"]
+        if head is None:
+            continue
+        children.setdefault(head, []).append(node_id)
+
+    # Recursive function to compute span of subtree rooted at node_id
+    def compute_span(node_id):
+        # start with the node itself
+        min_pos = node_id
+        max_pos = node_id
+
+        for child_id in children.get(node_id, []):
+            cmin, cmax = compute_span(child_id)
+            min_pos = min(min_pos, cmin)
+            max_pos = max(max_pos, cmax)
+
+        spans.add((min_pos - 1, max_pos))  # convert to 0-based [start, end)
+        return min_pos, max_pos
+
+    # Find real root(s): nodes whose head is 0
+    roots = [nid for nid, n in dep_graph.nodes.items() if n["head"] == 0]
+
+    for r in roots:
+        compute_span(r)
+
+    if remove_one_token_spans:
+        spans = {s for s in spans if (s[1] - s[0]) > 1}
+
+    return spans
+
 # Function to get spans and labels
-def get_spans(tree, remove_one_token_spans=True):
+def get_const_spans(tree, remove_one_token_spans=True):
     spans = []
     pos = 0  # Position counter
 
@@ -172,6 +210,14 @@ def get_spans(tree, remove_one_token_spans=True):
     else:
         spans = set(spans)
     return spans
+
+import nltk 
+
+def get_spans(tree, remove_one_token_spans=True): 
+    if isinstance(tree, nltk.tree.tree.Tree):
+        return get_const_spans(tree, remove_one_token_spans)
+    else:
+        return get-get_dep_spans(tree, remove_one_token_spans)
 
 def evaluate_trees(gold_trees, pred_trees, include_sentencewise_scores=False):
     scores = {
